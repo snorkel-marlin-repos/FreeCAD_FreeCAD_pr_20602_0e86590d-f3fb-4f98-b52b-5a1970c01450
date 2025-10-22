@@ -153,9 +153,7 @@ long NavlibInterface::SetActiveCommand(std::string commandId)
             if (!std::string(command->getName()).compare(parsedData.commandName)) {
                 if (parsedData.actionIndex == -1) {
                     Gui::Action* pAction = command->getAction();
-                    if (pAction != nullptr) {
-                        pAction->action()->trigger();
-                    }
+                    pAction->action()->trigger();
                 }
                 else
                     command->invoke(parsedData.actionIndex);
